@@ -28,10 +28,9 @@ Built as a Master's thesis project (Máster en Desarrollo con IA). Author: **And
 
 | Resource | Location |
 |----------|----------|
-| Source code (GitHub) | _to be added_ |
+| Source code (GitHub) | [github.com/ioadres/masterdevia](https://github.com/ioadres/masterdevia) |
 | Interactive presentation (slides) | [`presentation/frontend/index.html`](presentation/frontend/index.html) — open in a browser, or serve with `python -m http.server 8931 --directory presentation/frontend` |
 | Evaluation report | [`presentation/frontend/evaluation-report.html`](presentation/frontend/evaluation-report.html) |
-| Demo video | [`docs/deliverables/talentscout-demo.mp4`](docs/deliverables/talentscout-demo.mp4) · public URL: _to be added_ — see [docs/deliverables/README.md](docs/deliverables/README.md) |
 | Live deployment | N/A — run locally via Docker (see [Docker](#docker)) |
 
 > **Test credentials:** N/A — TalentScout has no login; the demo UI and the API are open.

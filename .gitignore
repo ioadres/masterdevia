@@ -32,5 +32,6 @@ Thumbs.db
 .atl/
 .playwright-mcp/
 
-# ── Large media pending compression ───────────────────────────────────────────
+# ── TFM source docs / large media (not published in the repo) ────────────────
+Documentacion-TFM-2.pdf
 docs/master.mp4
