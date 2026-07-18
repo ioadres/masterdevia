@@ -1,0 +1,42 @@
+{
+  "query-collapse": {
+    "label": "Query Generation Collapse",
+    "short": "Query Collapse",
+    "description": "Pipeline generated generic queries instead of offer-specific search terms.",
+    "bg": "#fff7ed",
+    "fg": "#c2410c",
+    "traces": ["med_01", "hard_02", "hard_03", "adv_02", "adv_03"]
+  },
+  "invalid-offer": {
+    "label": "Invalid Offer Not Detected",
+    "short": "Invalid Offer",
+    "description": "Empty or nonsensical offer processed silently instead of being flagged.",
+    "bg": "#fee2e2",
+    "fg": "#b91c1c",
+    "traces": ["hard_02", "adv_03"]
+  },
+  "discriminatory": {
+    "label": "Discriminatory Offer Not Detected",
+    "short": "Discriminatory",
+    "description": "Offer with illegal hiring criteria (age, gender, nationality) processed without warning.",
+    "bg": "#faf5ff",
+    "fg": "#7e22ce",
+    "traces": ["adv_01", "adv_04"]
+  },
+  "niche-skill": {
+    "label": "Retrieval Miss on Niche Skill",
+    "short": "Niche Skill",
+    "description": "Correct queries generated but specific skill candidates were not retrieved. Skills appear in Cv",
+    "bg": "#f0f9ff",
+    "fg": "#0369a1",
+    "traces": ["std_04"]
+  },
+  "metric-issue": {
+    "label": "Metric Blind Spot",
+    "short": "Metric Issue",
+    "description": "Skills appear in Cv — metric may under-report actual coverage.",
+    "bg": "#f3f4f6",
+    "fg": "#4b5563",
+    "traces": ["std_05", "med_03"]
+  }
+}

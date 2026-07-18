@@ -1,0 +1,36 @@
+# ── Secrets / env ─────────────────────────────────────────────────────────────
+.env
+*.env
+!*.env.example
+src/.env
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ── Virtualenvs ───────────────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+
+# ── ADK / evaluation runtime artifacts ────────────────────────────────────────
+.adk/
+.deepeval/
+**/reports/runs/
+
+# ── OS / editor ───────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# ── Local AI tooling artifacts (not part of the project) ─────────────────────
+.atl/
+.playwright-mcp/
+
+# ── Large media pending compression ───────────────────────────────────────────
+docs/master.mp4

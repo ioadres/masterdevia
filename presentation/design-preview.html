@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Preview — TalentScout AI</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* TalentScout palette */
+      --bg:        #F9F8F6;
+      --surface:   #FFFFFF;
+      --surface2:  #F0EDE8;
+      --border:    #E0DDD8;
+      --accent:    #8B2635;
+      --accent-lo: rgba(139,38,53,.08);
+      --accent-md: rgba(139,38,53,.15);
+      --text:      #1C1C1C;
+      --muted:     #7A7570;
+      --serif:     'Cormorant Garamond', Georgia, serif;
+      --sans:      'Inter', sans-serif;
+      --mono:      'Fira Code', monospace;
+    }
+
+    body {
+      background: #EDEDEA;
+      font-family: var(--sans);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 64px;
+      padding: 60px 24px;
+    }
+
+    .label {
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 14px;
+      font-weight: 600;
+      font-family: var(--mono);
+    }
+
+    /* ── SLIDE WRAPPER ── */
+    .slide {
+      width: 100%;
+      max-width: 1100px;
+      aspect-ratio: 16/9;
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      box-shadow:
+        0 2px 4px rgba(0,0,0,.06),
+        0 12px 40px rgba(0,0,0,.12),
+        0 40px 80px rgba(0,0,0,.08);
+    }
+
+    /* ══════════════════════════════════════
+       SLIDE 1 — COVER
+    ══════════════════════════════════════ */
+    .slide-cover {
+      background: var(--bg);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: 100%;
+    }
+
+    /* Left */
+    .cover-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8% 9% 8% 8%;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Thin top accent line */
+    .cover-left::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+    }
+
+    .cover-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 4px 12px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-family: var(--mono);
+      margin-bottom: 28px;
+      width: fit-content;
+    }
+    .cover-eyebrow::before {
+      content: '';
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: .3; transform: scale(1.5); }
+    }
+
+    .cover-title {
+      font-family: var(--serif);
+      font-size: clamp(26px, 3.6vw, 48px);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -.01em;
+      color: var(--text);
+      margin-bottom: 22px;
+    }
+    .cover-title .accent-line {
+      color: var(--accent);
+      display: block;
+    }
+
+    .cover-rule {
+      width: 40px;
+      height: 2px;
+      background: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .cover-sub {
+      font-size: clamp(11px, 1.1vw, 14px);
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 380px;
+      margin-bottom: 36px;
+      font-weight: 400;
+    }
+
+    .cover-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .cover-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .cover-meta-row strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .meta-sep {
+      color: var(--border);
+    }
+
+    /* Right */
+    .cover-right {
+      background: var(--text);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Subtle dot grid */
+    .cover-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Accent glow */
+    .cover-right::after {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(139,38,53,.25) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    /* Pipeline diagram — dark version */
+    .pipeline {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pipe-node {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 4px;
+      padding: 9px 18px;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.7);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 190px;
+      font-family: var(--mono);
+      transition: all .25s;
+    }
+    .pipe-node:hover {
+      background: rgba(255,255,255,.1);
+      color: #fff;
+      border-color: rgba(255,255,255,.25);
+    }
+    .pipe-node.hi {
+      background: rgba(139,38,53,.25);
+      border-color: rgba(139,38,53,.6);
+      color: #fff;
+    }
+    .pipe-node.hi2 {
+      background: rgba(139,38,53,.12);
+      border-color: rgba(139,38,53,.35);
+      color: rgba(255,255,255,.9);
+    }
+
+    .node-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.25);
+      flex-shrink: 0;
+    }
+    .node-dot.red { background: var(--accent); }
+    .node-dot.red-lo { background: rgba(139,38,53,.6); }
+
+    .pipe-connector {
+      width: 1px;
+      height: 14px;
+      background: rgba(255,255,255,.12);
+      position: relative;
+    }
+    .pipe-connector::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 50%;
+      transform: translateX(-50%);
+      border-left: 3px solid transparent;
+      border-right: 3px solid transparent;
+      border-top: 4px solid rgba(255,255,255,.2);
+    }
+
+    /* Stack badge */
+    .cover-badge {
+      position: absolute;
+      bottom: 22px;
+      left: 22px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 4px;
+      padding: 10px 14px;
+      font-size: 10px;
+      font-family: var(--mono);
+      color: rgba(255,255,255,.4);
+      line-height: 1.7;
+    }
+    .cover-badge .tag { color: rgba(139,38,53,.9); }
+
+    /* Nav dots */
+    .slide-nav {
+      position: absolute;
+      bottom: 18px;
+      left: 25%;                 /* centrado en el panel izquierdo */
+      transform: translateX(-50%);
+      display: flex;
+      gap: 5px;
+      z-index: 10;
+    }
+    .nav-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+    .nav-dot.active {
+      background: var(--accent);
+      width: 16px;
+      border-radius: 3px;
+    }
+
+    /* ══════════════════════════════════════
+       SLIDE 2 — CONTENT TEMPLATE
+    ══════════════════════════════════════ */
+    .slide-content {
+      background: var(--bg);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      height: 100%;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 36px;
+      height: 52px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .topbar-logo {
+      width: 26px; height: 26px;
+      border-radius: 2px;
+      background: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif);
+      font-size: 14px; font-weight: 600; color: #fff;
+      letter-spacing: -.01em;
+    }
+    .topbar-title {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: .01em;
+    }
+    .topbar-title strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .topbar-sep {
+      color: var(--border);
+      margin: 0 4px;
+    }
+
+    .topbar-progress {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 10px;
+      font-family: var(--mono);
+      color: var(--muted);
+    }
+    .progress-bar {
+      width: 100px;
+      height: 2px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 35%;
+      background: var(--accent);
+      border-radius: 99px;
+    }
+
+    /* Main body */
+    .content-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+
+    /* Left: text */
+    .content-text {
+      padding: 6% 7%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+    }
+
+    .section-tag {
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--accent);
+      font-family: var(--mono);
+      margin-bottom: 16px;
+    }
+
+    .content-heading {
+      font-family: var(--serif);
+      font-size: clamp(20px, 2.6vw, 34px);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -.01em;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+    .content-heading em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .content-rule {
+      width: 32px; height: 2px;
+      background: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .content-desc {
+      font-size: clamp(11px, .95vw, 13px);
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    .bullet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      list-style: none;
+    }
+    .bullet-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: clamp(11px, .9vw, 13px);
+      line-height: 1.5;
+    }
+    .bullet-list li::before {
+      content: '';
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+    .bullet-list li span { color: var(--muted); }
+    .bullet-list li strong { color: var(--text); font-weight: 600; }
+
+    /* Right: visual */
+    .content-visual {
+      padding: 5% 6%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      background: var(--bg);
+      position: relative;
+    }
+
+    /* Subtle corner ornament */
+    .content-visual::after {
+      content: '';
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 120px; height: 120px;
+      background: radial-gradient(circle at bottom right, var(--accent-lo) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Code block */
+    .code-card {
+      background: var(--text);
+      border-radius: 4px;
+      overflow: hidden;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+    .code-card-header {
+      background: rgba(255,255,255,.06);
+      padding: 7px 14px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .code-dot { width: 7px; height: 7px; border-radius: 50%; }
+    .code-dot.r { background: #ff5f56; }
+    .code-dot.y { background: #ffbd2e; }
+    .code-dot.g { background: #27c93f; }
+    .code-filename {
+      margin-left: 6px;
+      font-size: 10px;
+      color: rgba(255,255,255,.3);
+    }
+    .code-body {
+      padding: 14px 16px;
+      line-height: 1.75;
+      color: rgba(255,255,255,.45);
+    }
+    .code-body .kw  { color: #c792ea; }
+    .code-body .fn  { color: #82aaff; }
+    .code-body .str { color: #c3e88d; }
+    .code-body .cm  { color: rgba(255,255,255,.25); font-style: italic; }
+    .code-body .var { color: #ffcb6b; }
+
+    /* Metric cards */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .metric-label {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: .05em;
+      font-family: var(--mono);
+    }
+    .metric-value {
+      font-size: clamp(16px, 2vw, 22px);
+      font-weight: 700;
+      font-family: var(--mono);
+    }
+
+    /* Bottom bar */
+    .bottombar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 36px;
+      height: 42px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .phase-chips {
+      display: flex;
+      gap: 4px;
+    }
+    .chip {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+    .chip.on {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-lo);
+    }
+
+    .slide-counter {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .slide-counter strong { color: var(--text); }
+
+    .nav-arrows {
+      display: flex;
+      gap: 6px;
+    }
+    .nav-btn {
+      width: 26px; height: 26px;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: var(--mono);
+    }
+    .nav-btn.primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── SLIDE 1: COVER ─── -->
+  <div>
+    <p class="label">Screen 1 — Cover / Entry</p>
+    <div class="slide slide-cover">
+
+      <!-- Left -->
+      <div class="cover-left">
+        <div class="cover-eyebrow">Master's Project · 2024</div>
+
+        <h1 class="cover-title">
+          <span class="accent-line">Agentic RAG</span>
+          Candidate Matching<br>
+          <span style="font-size:.62em; color:var(--muted); font-style:italic; font-weight:400;">TalentScout AI · Master's Thesis</span>
+        </h1>
+
+        <div class="cover-rule"></div>
+
+        <p class="cover-sub">
+          A hybrid retrieval pipeline that uses LLM agents to translate
+          job offers into targeted queries, rank candidates, and evaluate
+          results with deterministic + AI-based metrics.
+        </p>
+
+        <div class="cover-meta">
+          <div class="cover-meta-row">
+            <strong>Andrés García</strong>
+            <span class="meta-sep">·</span>
+            <span>AI Systems &amp; Machine Learning</span>
+          </div>
+          <div class="cover-meta-row">
+            <span>Google ADK &nbsp;·&nbsp; Cohere &nbsp;·&nbsp; Qdrant &nbsp;·&nbsp; DeepEval</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: dark panel -->
+      <div class="cover-right">
+
+        <div class="pipeline">
+          <div class="pipe-node hi">
+            <div class="node-dot red"></div>
+            Job Offer Input
+          </div>
+          <div class="pipe-connector"></div>
+          <div class="pipe-node hi">
+            <div class="node-dot red"></div>
+            LLM Query Agent
+          </div>
+          <div class="pipe-connector"></div>
+          <div class="pipe-node hi2">
+            <div class="node-dot red-lo"></div>
+            Hybrid Retrieval
+          </div>
+          <div class="pipe-connector"></div>
+          <div class="pipe-node hi2">
+            <div class="node-dot red-lo"></div>
+            RRF Fusion + Rerank
+          </div>
+          <div class="pipe-connector"></div>
+          <div class="pipe-node">
+            <div class="node-dot"></div>
+            Top Candidates
+          </div>
+        </div>
+
+        <div class="cover-badge">
+          <div><span class="tag">stack&nbsp;</span> Google ADK + Cohere</div>
+          <div><span class="tag">db&nbsp;&nbsp;&nbsp;</span> Qdrant vector store</div>
+          <div><span class="tag">eval&nbsp;</span> DeepEval + LLM Judge</div>
+        </div>
+      </div>
+
+      <!-- Nav dots -->
+      <div class="slide-nav">
+        <div class="nav-dot active"></div>
+        <div class="nav-dot"></div>
+        <div class="nav-dot"></div>
+        <div class="nav-dot"></div>
+        <div class="nav-dot"></div>
+        <div class="nav-dot"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 2: CONTENT TEMPLATE ─── -->
+  <div>
+    <p class="label">Screen 2 — Content Slide Template</p>
+    <div class="slide slide-content">
+
+      <!-- Top bar -->
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="topbar-logo">T</div>
+          <div class="topbar-title">
+            <strong>TalentScout AI</strong>
+            <span class="topbar-sep">·</span>
+            Agentic RAG Matching System
+          </div>
+        </div>
+        <div class="topbar-progress">
+          <span>03 / 08</span>
+          <div class="progress-bar">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Body -->
+      <div class="content-body">
+
+        <!-- Text -->
+        <div class="content-text">
+          <div class="section-tag">Phase 02 · Retrieval Pipeline</div>
+          <h2 class="content-heading">
+            Hybrid Search &amp;<br><em>Rank Fusion</em>
+          </h2>
+          <div class="content-rule"></div>
+          <p class="content-desc">
+            Each job offer triggers two parallel retrieval branches. Results are merged
+            using Reciprocal Rank Fusion, then reranked with a cross-encoder.
+          </p>
+          <ul class="bullet-list">
+            <li>
+              <div>
+                <strong>Dense retrieval</strong>
+                <span> — Cohere embeddings in Qdrant vector space</span>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Sparse / BM25 retrieval</strong>
+                <span> — keyword signal via FastEmbed</span>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>RRF Fusion</strong>
+                <span> — merges both lists into a unified ranking</span>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Cohere Rerank</strong>
+                <span> — cross-encoder final pass for precision</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Visual -->
+        <div class="content-visual">
+          <div class="code-card">
+            <div class="code-card-header">
+              <div class="code-dot r"></div>
+              <div class="code-dot y"></div>
+              <div class="code-dot g"></div>
+              <span class="code-filename">retrieval/pipeline.py</span>
+            </div>
+            <div class="code-body">
+              <span class="cm"># Parallel hybrid search</span><br>
+              <span class="var">results</span> = <span class="fn">hybrid_search</span>(<br>
+              &nbsp;&nbsp;<span class="var">precise_query</span>,<br>
+              &nbsp;&nbsp;<span class="var">semantic_query</span>,<br>
+              &nbsp;&nbsp;collection=<span class="str">"candidates"</span><br>
+              )<br><br>
+              <span class="cm"># Fuse + rerank</span><br>
+              <span class="var">ranked</span> = <span class="fn">rrf_fusion</span>(<span class="var">results</span>)<br>
+              <span class="var">final</span> &nbsp;= <span class="fn">cohere_rerank</span>(<span class="var">ranked</span>)
+            </div>
+          </div>
+
+          <div class="metrics-row">
+            <div class="metric-card">
+              <div class="metric-value" style="color:var(--accent)">0.87</div>
+              <div class="metric-label">NDCG@5</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value" style="color:var(--text)">94%</div>
+              <div class="metric-label">Precision@3</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value" style="color:var(--accent);opacity:.6">↑12%</div>
+              <div class="metric-label">vs baseline</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="bottombar">
+        <div class="phase-chips">
+          <div class="chip">Intro</div>
+          <div class="chip">Motivation</div>
+          <div class="chip on">Architecture</div>
+          <div class="chip">Demo</div>
+          <div class="chip">Evaluation</div>
+          <div class="chip">Conclusions</div>
+        </div>
+        <div class="slide-counter">
+          Slide <strong>03</strong> of <strong>08</strong>
+        </div>
+        <div class="nav-arrows">
+          <div class="nav-btn">←</div>
+          <div class="nav-btn primary">→</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

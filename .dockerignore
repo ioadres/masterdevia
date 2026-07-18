@@ -1,0 +1,24 @@
+# Never ship the local virtualenv (huge) — deps are installed from pyproject.
+src/.venv/
+**/.venv/
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+**/.deepeval/
+**/.adk/
+
+# Evaluation & indexing are not part of the demo image.
+src/evaluation/
+src/indexing/
+
+# Docs / build artifacts
+docs/
+*.pdf
+.git/
+.gitignore
+*.md
+!presentation/frontend/**
+
+# Reports / notebooks
+**/reports/
+**/*.ipynb

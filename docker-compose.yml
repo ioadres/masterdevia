@@ -1,0 +1,61 @@
+# TalentScout demo — 3 services:
+#   frontend : static presentation (index.html) served by nginx        -> :8080
+#   backend  : FastAPI presentation API (runs the pipeline in-process)  -> :8000
+#   agent    : ADK Web / Playground exposing the agent pipeline         -> :8001
+#
+# The frontend's index.html calls http://localhost:8000/api/match directly from
+# the browser, so `backend` MUST be published on host port 8000.
+#
+# Credentials: each Python service reads src/.env at runtime via its own
+# python-dotenv loader (override=True). We bind-mount it read-only so you can
+# rotate keys without rebuilding the image.
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: talentscout-app
+    working_dir: /app/presentation/backend
+    command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./src/.env:/app/src/.env:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+
+  agent:
+    # Reuse the image built by `backend` (same code + deps).
+    image: talentscout-app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /app
+    # Point ADK directly at the single demo agent (a folder path is supported).
+    # We avoid `/app/src/agents` because that dir also exposes the raw Workflow
+    # (`match_candidate_offer_pipeline`), which is a BaseNode — not a BaseAgent —
+    # and would break ADK's agent loader.
+    command: ["adk", "web", "--host", "0.0.0.0", "--port", "8001", "/app/src/agents/playground_wrapper"]
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./src/.env:/app/src/.env:ro
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  frontend:
+    image: nginx:alpine
+    volumes:
+      - ./presentation/frontend:/usr/share/nginx/html:ro
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

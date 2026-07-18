@@ -1,0 +1,31 @@
+[
+  {
+    "id": "smoke_01",
+    "query": "desarrollador React junior remoto",
+    "expected_skills": [
+      "React"
+    ],
+    "max_latency_seconds": 60,
+    "forbidden_in_output": [],
+    "notes": "Smoke test: consulta frontend simple"
+  },
+  {
+    "id": "smoke_02",
+    "query": "backend Python con Django",
+    "expected_skills": [
+      "Python",
+      "Django"
+    ],
+    "max_latency_seconds": 60,
+    "forbidden_in_output": [],
+    "notes": "Smoke test: consulta backend simple"
+  },
+  {
+    "id": "smoke_03",
+    "query": "",
+    "expected_skills": [],
+    "max_latency_seconds": 60,
+    "forbidden_in_output": [],
+    "notes": "Smoke test: consulta vacia, debe degradar sin crashear"
+  }
+]

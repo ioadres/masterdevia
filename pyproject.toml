@@ -1,0 +1,60 @@
+[project]
+name = "talentscout"
+version = "0.1.0"
+description = "TalentScout AI — MultiQuery Hybrid RAG candidate/offer matching (agent + presentation demo)"
+requires-python = ">=3.11"
+
+# Runtime dependencies for the DEMO surface only: the ADK agent pipeline,
+# the retrieval layer it depends on, and the presentation backend.
+# `evaluation` and `indexing` are intentionally kept out of the base install
+# and exposed as optional extras below.
+dependencies = [
+    # --- Agent / LLM ---
+    "google-adk>=2.1.0",
+    "google-genai>=1.75.0",
+    "litellm>=1.88.0",
+    # --- Presentation backend (FastAPI) ---
+    "fastapi>=0.136.0",
+    "uvicorn[standard]>=0.49.0",
+    # --- Config / models ---
+    "pydantic>=2.13.0",
+    "pydantic-settings>=2.14.0",
+    "python-dotenv>=1.2.0",
+    # --- Retrieval stack ---
+    "cohere>=7.0.0",
+    "qdrant-client>=1.18.0",
+    "fastembed>=0.8.0",
+    "httpx>=0.28.0",
+]
+
+[project.optional-dependencies]
+# Offline evaluation suite (DeepEval judge, metrics). Kept apart on purpose:
+# not needed to run the live demo.
+evaluation = [
+    "deepeval>=4.0.5",
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+]
+# One-off corpus indexing into Qdrant. Kept apart: not part of the demo runtime.
+indexing = [
+    "fastembed>=0.8.0",
+    "qdrant-client>=1.18.0",
+    "cohere>=7.0.0",
+    "pydantic-settings>=2.14.0",
+]
+# Local development helpers.
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+]
+
+# --- Build backend -----------------------------------------------------------
+# The project uses a flat, sys.path-based layout (src/ and src/agents/ are added
+# to PYTHONPATH by the entrypoints and the Docker image). We therefore install
+# ONLY the dependency set, not the local modules as an importable distribution.
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = []
