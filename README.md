@@ -151,6 +151,9 @@ docker compose up --build
 #    frontend → http://localhost:8080
 #    backend  → http://localhost:8000  (docs at /docs)
 #    agent    → http://localhost:8001
+
+# 3. Open the demo in your browser
+#    Go to http://localhost:8080 (the frontend serves presentation/frontend/index.html)
 ```
 
 > First run only: index the corpus into Qdrant before matching — see ["Running the pieces" → Indexing](#indexing).
