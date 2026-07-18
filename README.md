@@ -138,7 +138,27 @@ TalentScout/
 
 ## Quick start
 
-Prerequisites: **Python ≥ 3.11**, a running **Qdrant** (local via Docker or Qdrant Cloud), and API keys for **OpenAI** and **Cohere**.
+**Docker Compose is the recommended way to run TalentScout.** It builds and starts the whole demo stack (frontend, backend and agent) with a single command — see the [Docker](#docker) section for ports and details.
+
+Prerequisites: **Docker** + **Docker Compose**, a reachable **Qdrant** (local or Qdrant Cloud), and API keys for **OpenAI** and **Cohere**.
+
+```bash
+# 1. Provide your keys
+cp src/.env.example src/.env     # then edit: OPENAI_API_KEY and COHERE_API_KEY are required
+
+# 2. Build and start the full stack
+docker compose up --build
+#    frontend → http://localhost:8080
+#    backend  → http://localhost:8000  (docs at /docs)
+#    agent    → http://localhost:8001
+```
+
+> First run only: index the corpus into Qdrant before matching — see ["Running the pieces" → Indexing](#indexing).
+
+<details>
+<summary><strong>Alternative: run locally without Docker</strong></summary>
+
+Prerequisites: **Python ≥ 3.11**, a running **Qdrant**, and the same API keys.
 
 ```bash
 # 1. Create the venv, install deps and scaffold src/.env
@@ -160,6 +180,8 @@ python -m http.server 8931 --directory presentation/frontend
 ```
 
 The setup scripts create `.venv`, upgrade pip, install `-e ".[evaluation,indexing]"`, and copy `src/.env.example` → `src/.env` if it's missing.
+
+</details>
 
 ---
 
