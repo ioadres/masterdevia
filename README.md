@@ -140,6 +140,16 @@ TalentScout/
 
 **Docker Compose is the recommended way to run TalentScout.** It builds and starts the whole demo stack (frontend, backend and agent) with a single command — see the [Docker](#docker) section for ports and details.
 
+### ▶ Start it with one command
+
+```bash
+docker compose up --build
+```
+
+Then open **http://localhost:8080** in your browser.
+
+---
+
 Prerequisites: **Docker** + **Docker Compose**, a reachable **Qdrant** (local or Qdrant Cloud), and API keys for **OpenAI** and **Cohere**.
 
 ```bash
